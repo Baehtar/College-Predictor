@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Advanced JEE/NEET/CET College Predictor Tool - auto-fetch scorecards, estimate Loan EMIs, visualize ROI, explore smart alternatives, and construct choice timeline lists.">
+  <title>Elite College Predictor & Counseling Suite</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="app-nav">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-badge">RM</span>
+        <span class="logo-text">Meghwani<span>Counseling</span></span>
+      </div>
+      <div class="nav-tagline"><span class="pulse-indicator"></span> Live Counselor Portal</div>
+    </div>
+  </nav>
+
+  <main class="app-container">
+
+    <!-- HERO SECTION (LANDING) -->
+    <section id="landing-screen" class="screen active">
+      <div class="hero-content">
+        <div class="badge-accent">⚡ AI COUNSELING ENGINE V2.0</div>
+        <h1>Predict Colleges Across All Your Ranks In One Place</h1>
+        <p>Enter your JEE Main, Advanced, NEET, MHT-CET, WBJEE, or VITEEE scores. Get detailed placement statistics, ROI figures, strictness ratings, and a personalized choice timeline.</p>
+        
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">7+</span>
+            <span class="stat-lbl">Entrance Exams</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">₹ EMI</span>
+            <span class="stat-lbl">ROI Estimator</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">Kanban</span>
+            <span class="stat-lbl">Decision Board</span>
+          </div>
+        </div>
+
+        <button type="button" id="start-btn" class="btn btn-primary btn-lg">
+          Start Smart Prediction <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- MULTI-STEP WIZARD -->
+    <section id="wizard-screen" class="screen">
+      <!-- Progress Bar Tracker -->
+      <div class="progress-wrapper">
+        <div class="progress-steps">
+          <div class="step-indicator active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-label">Scores</span>
+          </div>
+          <div class="step-indicator" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-label">Profile</span>
+          </div>
+          <div class="step-indicator" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-label">Financials</span>
+          </div>
+          <div class="step-indicator" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-label">Preferences</span>
+          </div>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Step Cards -->
+      <div class="form-container">
+        
+        <!-- STEP 1: SMART INTAKE AUTO-FETCH -->
+        <div class="wizard-step active" id="step-1">
+          <h2>Step 1: Smart Intake Auto-Fetch</h2>
+          <p class="step-description">Add all the entrance exams you have written. Type in your rank/percentile or use our Roll Number sync to auto-fetch details.</p>
+          
+          <div id="exams-list-container" class="exams-list-container">
+            <!-- Dynamic Exam Rows Injected Here -->
+          </div>
+
+          <button type="button" id="add-exam-row-btn" class="btn btn-secondary-outline btn-block">
+            <i data-lucide="plus-circle"></i> Add Another Exam Score
+          </button>
+        </div>
+
+        <!-- STEP 2: HYPER-PERSONALIZED PROFILE AI -->
+        <div class="wizard-step" id="step-2">
+          <h2>Step 2: Hyper-Personalized Profile AI</h2>
+          <p class="step-description">Define your quota, state eligibility, and career aspirations to customize predictions.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="input-label">Category</label>
+              <div class="chip-grid" id="category-chip-grid">
+                <button type="button" class="chip active" data-value="General">General</button>
+                <button type="button" class="chip" data-value="OBC">OBC-NCL</button>
+                <button type="button" class="chip" data-value="SC">SC</button>
+                <button type="button" class="chip" data-value="ST">ST</button>
+                <button type="button" class="chip" data-value="EWS">EWS</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="input-label">Gender</label>
+              <div class="toggle-group" id="gender-toggle-group">
+                <button type="button" class="toggle-btn active" data-gender="Gender-Neutral">Gender-Neutral</button>
+                <button type="button" class="toggle-btn" data-gender="Female-Only">Female-Only</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="domicile-select" class="input-label">Domicile / Home State</label>
+              <div class="select-wrapper">
+                <select id="domicile-select">
+                  <option value="" disabled selected>Select home state...</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="West Bengal">West Bengal</option>
+                  <option value="Telangana">Telangana</option>
+                </select>
+                <i data-lucide="chevron-down" class="select-chevron"></i>
+              </div>
+              <span class="input-hint">Used to unlock state-level quotas (MHT-CET, WBJEE, HS Seats).</span>
+            </div>
+
+            <div class="form-group">
+              <label class="input-label">Career Interest Mapping</label>
+              <div class="career-focus-selector" id="career-focus-selector">
+                <button type="button" class="focus-option active" data-focus="Industry">
+                  <i data-lucide="briefcase"></i>
+                  <div>
+                    <strong>Industry Placement</strong>
+                    <span>Focus on package size, internships, and high tech ROI.</span>
+                  </div>
+                </button>
+                <button type="button" class="focus-option" data-focus="Research">
+                  <i data-lucide="microscope"></i>
+                  <div>
+                    <strong>Research & Academics</strong>
+                    <span>Prioritize lab facilities, NIRF rating, and higher education.</span>
+                  </div>
+                </button>
+                <button type="button" class="focus-option" data-focus="Govt">
+                  <i data-lucide="landmark"></i>
+                  <div>
+                    <strong>Government / PSU Jobs</strong>
+                    <span>Highlight central colleges, lower fees, and alumni base.</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: FINANCIAL & ROI FILTER PRO -->
+        <div class="wizard-step" id="step-3">
+          <h2>Step 3: Financial & ROI Filter Pro</h2>
+          <p class="step-description">Set budget caps and preview estimated monthly repayments for education loans.</p>
+
+          <div class="form-group">
+            <div class="slider-header">
+              <label class="input-label">Max Yearly Budget (Tuition + Hostel)</label>
+              <span id="budget-value" class="slider-value">₹3.5 Lakhs</span>
+            </div>
+            <input type="range" id="budget-slider" class="range-slider" min="5000" max="600000" step="5000" value="350000">
+          </div>
+
+          <!-- Loan EMI Calculator Panel -->
+          <div class="loan-calc-panel">
+            <div class="loan-header">
+              <i data-lucide="calculator" class="calc-icon"></i>
+              <div>
+                <strong class="panel-heading">Education Loan Repayment Calculator</strong>
+                <span class="panel-subheading">Auto-calculated if college fee exceeds yearly savings.</span>
+              </div>
+            </div>
+            <div class="loan-grid">
+              <div class="loan-inputs">
+                <div class="slider-header-sm">
+                  <span>Interest Rate (p.a.)</span>
+                  <span id="rate-value">9.5%</span>
+                </div>
+                <input type="range" id="rate-slider" class="range-slider-sm" min="7.0" max="14.0" step="0.1" value="9.5">
+
+                <div class="slider-header-sm">
+                  <span>Repayment Period</span>
+                  <span id="tenure-value">7 Years</span>
+                </div>
+                <input type="range" id="tenure-slider" class="range-slider-sm" min="3" max="15" step="1" value="7">
+              </div>
+              <div class="loan-outputs">
+                <div class="emi-metric">
+                  <span class="emi-label">Estimated Monthly EMI</span>
+                  <span class="emi-amount" id="emi-amount-display">₹3,450</span>
+                </div>
+                <div class="roi-hint">
+                  <i data-lucide="sparkles"></i> High-ROI colleges will be flagged if their average placement package recovers the total college fees in under 2 years.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: PREFERENCE MAPPER -->
+        <div class="wizard-step" id="step-4">
+          <h2>Step 4: Preference Mapper</h2>
+          <p class="step-description">Pick preferred departments, campus management styles, and city sizes.</p>
+
+          <div class="form-group flex-checkbox">
+            <label class="checkbox-container">
+              <input type="checkbox" id="branch-flexible-checkbox" checked>
+              <span class="checkmark"></span>
+              <span class="checkbox-label">Flexible with any branch (Maximum colleges match)</span>
+            </label>
+          </div>
+
+          <div class="form-group" id="branch-selection-container" style="display: none;">
+            <label class="input-label">Select Preferred Branches</label>
+            <div class="chip-grid font-medium" id="branch-chip-grid">
+              <!-- JS Injected Chips -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label">Preferred City Size</label>
+            <div class="toggle-group" id="city-toggle-group">
+              <button type="button" class="toggle-btn active" data-city="Any">Any City</button>
+              <button type="button" class="toggle-btn" data-city="Metro">Metros Only (Tier-1)</button>
+              <button type="button" class="toggle-btn" data-city="Tier-2">Tier-2 Cities</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label">Preferred Campus Governance</label>
+            <div class="chip-grid" id="campus-governance-grid">
+              <button type="button" class="chip active" data-value="Any">Any Type</button>
+              <button type="button" class="chip" data-value="Central">Central Govt (IITs/NITs/AIIMS)</button>
+              <button type="button" class="chip" data-value="State">State Govt (DTU/VJTI/Jadavpur)</button>
+              <button type="button" class="chip" data-value="Private">Deemed/Private Universities</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIZARD FOOTER NAVIGATION -->
+        <div class="wizard-footer">
+          <button type="button" id="prev-btn" class="btn btn-secondary" style="visibility: hidden;">
+            <i data-lucide="chevron-left"></i> Back
+          </button>
+          <button type="button" id="next-btn" class="btn btn-primary">
+            Next <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: REGRESSION ENGINE LOADER -->
+    <section id="engine-loader-screen" class="screen">
+      <div class="engine-loader-card">
+        <div class="loader-spinner-wrapper">
+          <div class="loader-ring"></div>
+          <i data-lucide="cpu" class="loader-icon"></i>
+        </div>
+        <h3>AI Prediction Engine Running</h3>
+        <p class="loader-status-text" id="loader-status-text">Loading regression cutoff models...</p>
+        
+        <div class="mini-progress-track">
+          <div class="mini-progress-fill" id="mini-progress-fill"></div>
+        </div>
+
+        <div class="fit-metrics">
+          <span class="fit-badge">±5% Cutoff Variance Checked</span>
+          <span class="fit-badge">3-Year Trend Lines Calibrated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DASHBOARD (STEPS 6-8) -->
+    <section id="results-screen" class="screen">
+      <div class="dashboard-head">
+        <button type="button" id="edit-search-btn" class="btn btn-outline btn-sm">
+          <i data-lucide="arrow-left"></i> Back to Form
+        </button>
+        <div class="dashboard-meta">
+          <h2>Predictor Workspace Dashboard</h2>
+          <p id="dashboard-summary-text">Active Profile: General • All India • 2 Scores Loaded</p>
+        </div>
+      </div>
+
+      <!-- Dashboard Section Tabs -->
+      <div class="dashboard-tabs">
+        <button type="button" class="tab-link active" data-tab="predictions-tab">
+          <i data-lucide="grid-3x3"></i> Decisions Matrix
+        </button>
+        <button type="button" class="tab-link" data-tab="roi-tab">
+          <i data-lucide="trending-up"></i> ROI & Loan Sheet
+        </button>
+        <button type="button" class="tab-link" data-tab="alternatives-tab">
+          <i data-lucide="shuffle"></i> Hyper-Alternatives AI
+        </button>
+        <button type="button" class="tab-link" data-tab="timeline-tab">
+          <i data-lucide="calendar"></i> Counseling Action Plan
+        </button>
+      </div>
+
+      <!-- TAB CONTENTS -->
+      <div class="tabs-container">
+        
+        <!-- TAB 1: KANBAN DECISIONS MATRIX -->
+        <div class="tab-content active" id="predictions-tab">
+          <div class="kanban-help-banner">
+            <i data-lucide="help-circle"></i>
+            <span>Results categorized by historical probability. Click <strong>View Reviews</strong> inside any card to expand campus life and placement grades.</span>
+          </div>
+
+          <!-- Mobile Kanban Category Selector Tabs -->
+          <div class="mobile-kanban-tabs">
+            <button type="button" class="mobile-tab-btn active" data-column="col-safe">🟢 Safe</button>
+            <button type="button" class="mobile-tab-btn" data-column="col-mod">🟡 Moderate</button>
+            <button type="button" class="mobile-tab-btn" data-column="col-amb">🔴 Ambitious</button>
+          </div>
+
+          <div class="kanban-board">
+            <!-- Safe Column -->
+            <div class="kanban-col" id="col-safe">
+              <div class="col-header-bar col-safe-bar">
+                <span class="col-indicator">🟢 Safe (Low Risk)</span>
+                <span class="count-bubble" id="count-safe">0</span>
+              </div>
+              <div class="cards-list" id="list-safe">
+                <!-- Injected Cards -->
+              </div>
+            </div>
+
+            <!-- Moderate Column -->
+            <div class="kanban-col" id="col-mod">
+              <div class="col-header-bar col-mod-bar">
+                <span class="col-indicator">🟡 Moderate (Target)</span>
+                <span class="count-bubble" id="count-mod">0</span>
+              </div>
+              <div class="cards-list" id="list-mod">
+                <!-- Injected Cards -->
+              </div>
+            </div>
+
+            <!-- Ambitious Column -->
+            <div class="kanban-col" id="col-amb">
+              <div class="col-header-bar col-amb-bar">
+                <span class="col-indicator">🔴 Ambitious (Dream)</span>
+                <span class="count-bubble" id="count-amb">0</span>
+              </div>
+              <div class="cards-list" id="list-amb">
+                <!-- Injected Cards -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ROI & FINANCIAL ANALYSIS -->
+        <div class="tab-content" id="roi-tab">
+          <div class="finance-workspace-card">
+            <h4>College ROI & Repayment Dashboard</h4>
+            <p class="tab-explanation">Compares fees to average packages and estimates the months required to pay back your education investment.</p>
+            
+            <div class="finance-grid-wrapper" id="finance-roi-grid">
+              <!-- Dynamically rendered list of calculated ROIs -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HYPER-ALTERNATIVES AI -->
+        <div class="tab-content" id="alternatives-tab">
+          <div class="alternatives-wrapper">
+            <div class="info-alert">
+              <i data-lucide="info"></i>
+              <div>
+                <strong>Smart Swap Engine</strong>
+                <p>These colleges are slightly out of your range or budget, but offer similar career outcomes. Check them out!</p>
+              </div>
+            </div>
+            <div class="results-grid" id="alternatives-ai-grid">
+              <!-- JS Injected Alternative Suggestions -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: COUNSELING TIMELINE -->
+        <div class="tab-content" id="timeline-tab">
+          <div class="timeline-container-card">
+            <div class="timeline-meta">
+              <h4>Your Action Plan Timeline</h4>
+              <p>Key registration, locking, and slide strategy dates matched to your scores.</p>
+            </div>
+            
+            <div class="timeline-items-flow" id="timeline-flow-container">
+              <!-- Dynamic Timeline events checklist -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FLOATING COMPARISON DRAWER -->
+    <div id="comparison-drawer" class="comparison-drawer">
+      <div class="drawer-content">
+        <div class="drawer-info">
+          <i data-lucide="columns-3" class="drawer-icon"></i>
+          <div>
+            <span class="drawer-title">College Compare Tool</span>
+            <span class="drawer-subtitle" id="comparison-count">Select 2-3 colleges to compare</span>
+          </div>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" id="compare-now-btn" class="btn btn-accent btn-sm" disabled>
+            Compare Now
+          </button>
+          <button type="button" id="clear-compare-btn" class="btn btn-secondary-outline btn-sm">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARISON MODAL -->
+    <div id="compare-modal" class="modal-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h3>College Comparison Matrix</h3>
+          <button type="button" class="close-modal-btn" id="close-modal-btn">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="table-scroll-container">
+            <table class="comparison-table" id="comparison-table">
+              <!-- Side-by-side JS comparative table -->
+            </table>
+          </div>
+          <div class="comparison-cards-mobile" id="comparison-cards-mobile">
+            <!-- Mobile Fallback Card Stack -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOCK SCORECARD AUTOFETCH MODAL -->
+    <div id="fetch-modal" class="modal-overlay">
+      <div class="modal-container" style="max-width: 420px;">
+        <div class="modal-header">
+          <h3>Auto-Fetch scorecard</h3>
+          <button type="button" class="close-modal-btn" id="close-fetch-modal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 1rem;">
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Integrate details directly with official NTA / Exam Board credentials.</p>
+          <div class="form-group">
+            <label for="roll-input" class="input-label">Roll Number / Application No.</label>
+            <input type="text" id="roll-input" placeholder="e.g., 26031024589" style="width: 100%; padding: 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius-md);">
+          </div>
+          <div class="form-group">
+            <label for="dob-input" class="input-label">Date of Birth</label>
+            <input type="date" id="dob-input" style="width: 100%; padding: 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius-md);">
+          </div>
+          <button type="button" id="verify-fetch-btn" class="btn btn-primary btn-block">Verify & Sync Scorecard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLOSING CTA & COUNSELING FUNNEL -->
+    <section id="counseling-cta" class="counseling-card">
+      <div class="cta-grid">
+        <div class="cta-text">
+          <div class="avatar-group">
+            <div class="avatar-circle">RM</div>
+            <div class="online-indicator"></div>
+          </div>
+          <h4>Confused about your choices? Let's fix it.</h4>
+          <p>Counseling is more than just raw rank numbers. Choice filling strategy, branches vs colleges trade-offs, and your state guidelines can change everything. Talk to our senior counseling mentors to make your final choice list.</p>
+          <button type="button" class="btn btn-secondary btn-sm back-to-top-btn" style="margin-top: 1rem; color: #ffffff; border-color: rgba(255, 255, 255, 0.25); background-color: rgba(255, 255, 255, 0.08); min-height: auto; padding: 0.4rem 0.85rem; font-size: 0.8rem;">
+            <i data-lucide="arrow-up" style="width: 14px; height: 14px; margin-right: 0.25rem; vertical-align: middle;"></i> Back to Top
+          </button>
+        </div>
+        <div class="cta-action">
+          <form id="cta-form" class="cta-form">
+            <div class="form-group-inline">
+              <input type="text" id="cta-name" placeholder="Your Name" required>
+              <input type="tel" id="cta-phone" placeholder="WhatsApp Number" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian phone number" required>
+            </div>
+            <button type="submit" class="btn btn-accent btn-block">
+              Request Free Mentorship <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+          <div class="success-message" id="cta-success-msg" style="display: none;">
+            <i data-lucide="check-circle" class="success-icon"></i>
+            <div>
+              <h5>Mentorship Requested!</h5>
+              <p>A counselor from our team will WhatsApp/call you within 24 hours.</p>
+              <button type="button" id="cta-reset-btn" class="btn btn-secondary-outline btn-sm" style="margin-top: 0.75rem; color: #ffffff; border-color: rgba(255,255,255,0.4); padding: 0.25rem 0.5rem; min-height: auto; font-size: 0.75rem;">
+                <i data-lucide="arrow-left" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 0.25rem;"></i> Back to Form
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 MeghwaniJEE Education. All predictions are based on historical cutoffs and do not guarantee final seat allocation.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
